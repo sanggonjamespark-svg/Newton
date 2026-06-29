@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Video Games Catalogue</h1>
+    <button class="btn btn-primary" (click)="createNewGame()">
+      Add New Game
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+    {{ error }}
+    <button type="button" class="btn-close" (click)="error = null"></button>
+  </div>
+
+  <div *ngIf="!loading && videoGames.length === 0" class="alert alert-info">
+    No video games found. Add your first game!
+  </div>
+
+  <div *ngIf="!loading && videoGames.length > 0" class="row">
+    <div class="col-md-6 col-lg-4 mb-4" *ngFor="let game of videoGames">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ game.title }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">{{ game.genre }}</h6>
+          <p class="card-text">{{ game.description }}</p>
+        </div>
+        <div class="card-footer bg-transparent">
+          <button class="btn btn-sm btn-outline-primary me-2" (click)="editGame(game.id)">
+            Edit
+          </button>
+          <button class="btn btn-sm btn-outline-danger" (click)="deleteGame(game.id)">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

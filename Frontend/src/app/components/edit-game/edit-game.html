@@ -1,0 +1,57 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <h1 class="mb-4">{{ isEditMode ? 'Edit Game' : 'Add New Game' }}</h1>
+
+      <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+        {{ error }}
+        <button type="button" class="btn-close" (click)="error = null"></button>
+      </div>
+
+      <form [formGroup]="gameForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="title" class="form-label">Title *</label>
+          <input
+            type="text"
+            class="form-control"
+            id="title"
+            formControlName="title"
+            [class.is-invalid]="isFieldInvalid('title')">
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('title')">
+            Title is required
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="genre" class="form-label">Genre *</label>
+          <input
+            type="text"
+            class="form-control"
+            id="genre"
+            formControlName="genre"
+            [class.is-invalid]="isFieldInvalid('genre')">
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('genre')">
+            Genre is required
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            class="form-control"
+            id="description"
+            formControlName="description"
+            rows="4"></textarea>
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+          <button type="submit" class="btn btn-primary" [disabled]="loading">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+            {{ isEditMode ? 'Update Game' : 'Create Game' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
